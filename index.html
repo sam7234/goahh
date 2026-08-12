@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#073f43">
+  <meta name="description" content="HH Goa 2026 Builder ID Card Generator">
+  <title>HH Goa 2026 — Builder ID Card Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div class="eyebrow">HACKER HOUSE · BUILDER EDITION</div>
+      <h1>HH GOA <span>2026</span></h1>
+      <p>Make your Goa builder badge. Crop it. Claim your title. Ship it.</p>
+    </header>
+
+    <section class="workspace">
+      <section class="panel controls-panel">
+        <div class="section-heading">
+          <span class="step">01</span>
+          <div><h2>Your builder details</h2><p>No account. Everything happens in your browser.</p></div>
+        </div>
+
+        <label class="field-label">Photo</label>
+        <div id="dropzone" class="dropzone">
+          <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" hidden>
+          <div class="upload-icon">↥</div>
+          <strong id="uploadLabel">Drop your photo here</strong>
+          <span>JPG · PNG · HEIC · up to 15 MB</span>
+        </div>
+
+        <div id="cropSection" class="crop-section hidden">
+          <div class="crop-wrap">
+            <img id="cropImage" alt="Photo crop preview">
+            <div class="crop-instructions">Drag to reposition · pinch or scroll to zoom</div>
+          </div>
+          <div class="zoom-row">
+            <span>−</span>
+            <input id="zoom" type="range" min="0.1" max="3" step="0.01" value="1" aria-label="Photo zoom">
+            <span>+</span>
+          </div>
+        </div>
+
+        <label class="field-label" for="name">Name</label>
+        <input id="name" class="text-input" maxlength="38" placeholder="e.g. Samrat Dawn">
+
+        <label class="field-label" for="stack">Stack / Role</label>
+        <input id="stack" class="text-input" maxlength="52" placeholder="e.g. Full-stack / React + Node">
+
+        <div class="title-card">
+          <div>
+            <span>YOUR BUILDER TITLE</span>
+            <strong id="builderTitle">Vibe Coder</strong>
+          </div>
+          <button id="reroll" class="reroll" type="button" title="Reroll title">↻</button>
+        </div>
+
+        <button id="generate" class="generate-btn" disabled>Generate my badge →</button>
+        <div class="privacy-note">✦ Photo processing and card generation happen locally.</div>
+        <div id="message" class="message hidden"></div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="section-heading">
+          <span class="step">02</span>
+          <div><h2>Preview & share</h2><p>Your final shareable badge.</p></div>
+        </div>
+
+        <div id="previewStage" class="preview-stage">
+          <div id="emptyPreview" class="empty-preview">
+            <div class="mini-sun">☼</div>
+            <strong>Your badge appears here</strong>
+            <span>Upload a photo, add your details, then hit Generate.</span>
+          </div>
+          <img id="badgePreview" class="badge-preview hidden" alt="Generated HH Goa 2026 builder badge">
+        </div>
+
+        <div class="action-row">
+          <button id="download" class="secondary-btn" disabled>↓ Download PNG</button>
+          <button id="shareX" class="x-btn" disabled>𝕏 Share to X</button>
+        </div>
+
+        <div class="share-note">
+          <strong>X image preview note</strong>
+          <span>X Web Intent cannot attach a local PNG automatically. Download the badge and attach it to the tweet.</span>
+        </div>
+      </section>
+    </section>
+
+    <footer><span>HH GOA 2026</span><span>Made for builders who ship.</span></footer>
+  </main>
+
+  <!-- Minimal external dependencies, both browser-side only. -->
+  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
+  <script src="app.js"></script>
+</body>
+</html>
