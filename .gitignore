@@ -1,0 +1,22 @@
+# Secrets
+.env
+*.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+
+# Vector store / large generated data — don't commit, regenerate via ingestion
+chroma_store/
+chroma_store_msmarco_xi/
+*.zip
+
+# Audio test files (can be large, and likely not meant for public repo)
+*.wav
+*.mp4
+
+# HF cache if it ever gets created locally in-repo
+.cache/
